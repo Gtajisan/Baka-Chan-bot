@@ -60,12 +60,18 @@ npm install
 
 ### Configuration Files
 1. **config.json** - Main bot configuration
-   - Set your Facebook account email/password
+   - **IMPORTANT:** Add your Facebook account email/password (never commit credentials to Git)
    - Configure bot prefix and nickname
-   - Set admin IDs
+   - Set admin IDs  
    - Database settings (SQLite/MongoDB)
 
 2. **account.txt** - Facebook cookies/credentials (auto-populated)
+
+### Security Notes
+⚠️ **NEVER commit real Facebook credentials to the repository!**
+- Keep config.json in .gitignore
+- Use environment variables for production
+- Change default credentials before first use
 
 ### Running the Bot
 ```bash
@@ -97,9 +103,10 @@ Note: Facebook may block login from unknown locations. If you encounter login er
 
 ## Known Issues
 
-1. **Facebook Login Restrictions:** The bot may encounter login issues due to Facebook's security measures. Valid cookies/credentials are required.
-2. **Google Drive Features Removed:** Commands using Google Drive will fail gracefully with an error message.
-3. **Email Features Removed:** Mail functionality has been disabled.
+1. **Facebook Login Required:** You MUST provide valid Facebook credentials in config.json before the bot can run. The bot cannot login without valid email/password or cookies.
+2. **Facebook Login Restrictions:** The bot may encounter login issues due to Facebook's security measures. If login fails, try logging into Facebook from a browser first.
+3. **Google Drive Features Removed:** Commands using Google Drive will fail gracefully with an error message.
+4. **Email Features Removed:** Mail functionality has been disabled.
 
 ## Development Notes
 
