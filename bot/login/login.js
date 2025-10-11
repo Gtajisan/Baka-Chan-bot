@@ -65,22 +65,22 @@ function centerText(text, length) {
 // logo
 const titles = [
         [
-                "██████╗  ██████╗  █████╗ ████████╗    ██╗   ██╗██████╗",
-                "██╔════╝ ██╔═══██╗██╔══██╗╚══██╔══╝    ██║   ██║╚════██╗",
-                "██║  ███╗██║   ██║███████║   ██║       ██║   ██║ █████╔╝",
-                "██║   ██║██║   ██║██╔══██║   ██║       ╚██╗ ██╔╝██╔═══╝",
-                "╚██████╔╝╚██████╔╝██║  ██║   ██║        ╚████╔╝ ███████╗",
-                "╚═════╝  ╚═════╝ ╚═╝  ╚═╝   ╚═╝         ╚═══╝  ╚══════╝"
+                "██████╗  █████╗ ██╗  ██╗ █████╗       ██████╗██╗  ██╗ █████╗ ███╗   ██╗",
+                "██╔══██╗██╔══██╗██║ ██╔╝██╔══██╗     ██╔════╝██║  ██║██╔══██╗████╗  ██║",
+                "██████╔╝███████║█████╔╝ ███████║     ██║     ███████║███████║██╔██╗ ██║",
+                "██╔══██╗██╔══██║██╔═██╗ ██╔══██║     ██║     ██╔══██║██╔══██║██║╚██╗██║",
+                "██████╔╝██║  ██║██║  ██╗██║  ██║     ╚██████╗██║  ██║██║  ██║██║ ╚████║",
+                "╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝      ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝"
         ],
         [
-                "█▀▀ █▀█ ▄▀█ ▀█▀  █▄▄ █▀█ ▀█▀  █░█ ▀█",
-                "█▄█ █▄█ █▀█ ░█░  █▄█ █▄█ ░█░  ▀▄▀ █▄"
+                "█▄▄ ▄▀█ █▄▀ ▄▀█   █▀▀ █ █ ▄▀█ █▄ █",
+                "█▄█ █▀█ █ █ █▀█   █▄▄ █▀█ █▀█ █ ▀█"
         ],
         [
-                "G O A T B O T  V 2 @" + currentVersion
+                "B A K A - C H A N  B O T @" + currentVersion
         ],
         [
-                "GOATBOT V2"
+                "BAKA-CHAN BOT"
         ]
 ];
 const maxWidth = process.stdout.columns;
@@ -98,7 +98,7 @@ for (const text of title) {
         const textColor = gradient("#FA8BFF", "#2BD2FF", "#2BFF88")(text);
         centerText(textColor, text.length);
 }
-let subTitle = `GoatBot V2@${currentVersion}- A simple Bot chat messenger use personal account`;
+let subTitle = `Baka-Chan Bot v${currentVersion} - Powered by ws3-fca`;
 const subTitleArray = [];
 if (subTitle.length > maxWidth) {
         while (subTitle.length > maxWidth) {
@@ -112,16 +112,16 @@ if (subTitle.length > maxWidth) {
 else {
         subTitleArray.push(subTitle);
 }
-const author = ("Created by NTKhang with ♡");
-const srcUrl = ("Source code: https://github.com/ntkhang03/Goat-Bot-V2");
-const fakeRelease = ("ALL VERSIONS NOT RELEASED HERE ARE FAKE");
+const author = ("Maintained by Gtajisan");
+const srcUrl = ("GitHub: https://github.com/Gtajisan/baka-chan-bot");
+const emailInfo = ("Contact: ffjisan804@gmail.com");
 for (const t of subTitleArray) {
         const textColor2 = gradient("#9F98E8", "#AFF6CF")(t);
         centerText(textColor2, t.length);
 }
 centerText(gradient("#9F98E8", "#AFF6CF")(author), author.length);
 centerText(gradient("#9F98E8", "#AFF6CF")(srcUrl), srcUrl.length);
-centerText(gradient("#f5af19", "#f12711")(fakeRelease), fakeRelease.length);
+centerText(gradient("#f5af19", "#f12711")(emailInfo), emailInfo.length);
 
 let widthConsole = process.stdout.columns;
 if (widthConsole > 50)
@@ -539,7 +539,7 @@ async function getAppStateToLogin(loginWithEmail) {
                                                 const number = parseInt(key.name);
                                                 if (number >= 0 && number <= options.length)
                                                         currentOption = number - 1;
-                                                process.stdout.write('\033[1D'); // delete the character
+                                                process.stdout.write('\x1b[1D'); // delete the character
                                         }
                                         else if (key.name === 'enter' || key.name === 'return') {
                                                 rl.input.removeAllListeners('keypress');
@@ -549,7 +549,7 @@ async function getAppStateToLogin(loginWithEmail) {
                                                 resolve();
                                         }
                                         else {
-                                                process.stdout.write('\033[1D'); // delete the character
+                                                process.stdout.write('\x1b[1D'); // delete the character
                                         }
 
                                         clearLines(options.length);
