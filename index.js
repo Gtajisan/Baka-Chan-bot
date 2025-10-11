@@ -1,6 +1,6 @@
 /**
- * Goat Bot universal launcher with keep-alive & auto-restart
- * Author: NTKhang (original) | Maintained by Gtajisan (Farhan)
+ * Baka-Chan Bot universal launcher with keep-alive & auto-restart
+ * Maintained by Gtajisan <ffjisan804@gmail.com>
  */
 
 const { spawn } = require("child_process");
@@ -11,9 +11,8 @@ const path = require("path");
 
 /* ─── Keep-alive HTTP server ─── */
 function startServer() {
-  // Use platform PORT or max fallback (65535)
-  const PORT = parseInt(process.env.PORT, 10) || 65535;
-  const safePort = PORT < 1024 ? 65535 : PORT;
+  // Use platform PORT or default to 5000
+  const PORT = parseInt(process.env.PORT, 10) || 5000;
 
   const app = express();
 
@@ -21,7 +20,7 @@ function startServer() {
     try {
       res.sendFile(path.join(__dirname, "index.html"));
     } catch {
-      res.send("🐐 Goat Bot is running and alive 24/7!");
+      res.send("🎀 Baka-Chan Bot is running and alive 24/7!");
     }
   });
 
@@ -30,15 +29,16 @@ function startServer() {
       status: "running",
       uptime: process.uptime(),
       restarts: global.countRestart || 0,
-      port: safePort,
-      maintainer: "Gtajisan (Farhan)"
+      port: PORT,
+      maintainer: "Gtajisan",
+      email: "ffjisan804@gmail.com"
     });
   });
 
-  app.listen(safePort, "0.0.0.0", () => {
+  app.listen(PORT, "0.0.0.0", () => {
     log.info
-      ? log.info(`Keep-alive server started on port ${safePort}`)
-      : console.log(`Keep-alive server started on port ${safePort}`);
+      ? log.info(`Baka-Chan server started on port ${PORT}`)
+      : console.log(`Baka-Chan server started on port ${PORT}`);
   });
 }
 
@@ -73,12 +73,12 @@ function startProject(message) {
     if (code !== 0) {
       global.countRestart++;
       log.error
-        ? log.error(`Goat.js crashed with code ${code}. Restarting... (#${global.countRestart})`)
-        : console.error(`Goat.js crashed with code ${code}. Restarting... (#${global.countRestart})`);
+        ? log.error(`Baka-Chan crashed with code ${code}. Restarting... (#${global.countRestart})`)
+        : console.error(`Baka-Chan crashed with code ${code}. Restarting... (#${global.countRestart})`);
 
       setTimeout(() => startProject(), 3000);
     } else {
-      log.info ? log.info("Goat.js exited cleanly.") : console.log("Goat.js exited cleanly.");
+      log.info ? log.info("Baka-Chan exited cleanly.") : console.log("Baka-Chan exited cleanly.");
       // Relaunch anyway to stay alive
       setTimeout(() => startProject(), 3000);
     }
@@ -93,4 +93,4 @@ function startProject(message) {
 /* ─── Entry Point ─── */
 startServer();
 startSelfPing();
-startProject("Starting Goat.js bot...");
+startProject("Starting Baka-Chan bot...");
