@@ -1,11 +1,11 @@
 {
-  "name": "goat-bot-v2",
-  "version": "1.5.35",
-  "description": "A simple Bot chat messenger using personal account. Made by NTKhang.",
+  "name": "baka-chan-bot",
+  "version": "2.0.0",
+  "description": "Baka-Chan Bot - A powerful Facebook Messenger bot with ws3-fca integration",
   "main": "index.js",
   "engines": {
-    "node": "16.x",
-    "npm": ">=7.0.0"
+    "node": ">=18.x",
+    "npm": ">=8.0.0"
   },
   "dependencies": {
     "@distube/ytdl-core": "^4.13.3",
@@ -47,25 +47,24 @@
     "sqlite3": "^5.0.5",
     "tinyurl": "^1.1.7",
     "totp-generator": "^0.0.13",
-    "websocket-stream": "^5.5.2",
-    "nexus-fca": "github:tas33n/nexus-fca"
+    "websocket-stream": "^5.5.2"
   },
   "scripts": {
-    "start": "set NODE_ENV=&& node index.js",
-    "dev": "set NODE_ENV=development&& node index.js",
-    "prod": "set NODE_ENV=production&& node index.js"
+    "start": "NODE_ENV=production node index.js",
+    "dev": "NODE_ENV=development node index.js",
+    "prod": "NODE_ENV=production node index.js"
   },
-  "author": "NTKhang",
+  "author": "Gtajisan <ffjisan804@gmail.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ntkhang03/Goat-Bot-V2.git"
+    "url": "git+https://github.com/Gtajisan/baka-chan-bot.git"
   },
-  "keywords": [],
+  "keywords": ["facebook", "messenger", "bot", "baka-chan", "ws3-fca"],
   "bugs": {
-    "url": "https://github.com/ntkhang03/Goat-Bot-V2/issues"
+    "url": "https://github.com/Gtajisan/baka-chan-bot/issues"
   },
-  "homepage": "https://github.com/ntkhang03/Goat-Bot-V2#readme",
+  "homepage": "https://github.com/Gtajisan/baka-chan-bot#readme",
   "devDependencies": {
     "eslint": "^8.2.0",
     "eslint-config-airbnb": "^19.0.4",
