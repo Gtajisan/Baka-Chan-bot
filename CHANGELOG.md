@@ -1,3 +1,13 @@
+## 🧭 Recent Commit History (Work Branch)
+### ✨ Highlights
+- **Branding cleanup & integration pruning:** Tidied branding assets and removed unused integrations to keep the bot lean.
+- **Dashboard and Google API removal:** Eliminated legacy dashboard flows and Google API dependencies to simplify deployment.
+- **GitHub restriction adaptations:** Adjusted features to respect GitHub hosting constraints while trimming unused surface area.
+- **Facebook cookie maintenance:** Refreshed stored account timestamps to ensure authentication data stays current.
+- **Miscellaneous API cleanup:** Removed leftover API scaffolding that was no longer referenced.
+
+---
+
 ## 📦 Version 1.5.35
 ### ⬆️ What's Changed
 - **fb-chat-api/index.js**: fix: fca not working
